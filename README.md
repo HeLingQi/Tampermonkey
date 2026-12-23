@@ -2,128 +2,47 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
-## 目录
+个人 Tampermonkey 用户脚本合集，每个脚本一个子目录，独立维护文档与更新日志。
 
-- [linuxdo-max/](linuxdo-max/)：Linux.do 全能增强脚本（下载 [linuxdo-max.user.js](https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.user.js)）
+## 脚本列表
 
-## 微博关注列表定律 Pro
+| 脚本 | 版本 | 平台 | 说明 |
+|---|---|---|---|
+| [微博关注列表定律 Pro](weibo-follow-law/) | `v0.5.8` | 微博 Web | 后台静默扫描关注列表，按关注/粉丝比例与种子库 Risk Score 自动拉黑，支持黑白名单与一键拉黑按钮 |
+| [Linux.do Max](linuxdo-max/) | `v2.2.2` | Linux.do | 整合 NodeSeek 极简双栏主题、账号卡片、ReadBoost 已读加速、帖子过滤与 Markdown 导出等增强 |
 
-当前版本：`v0.5.7`
+## 安装
 
-Tampermonkey 用户脚本。进入微博用户主页时，先检查关注/粉丝比例，再在后台静默扫描该用户的关注列表，并根据本地“种子黑名单”计算 Risk Score；命中任一自动规则后拉黑。同时在用户主页、微博评论区和关注列表页注入一键拉黑按钮。
+在 Tampermonkey 中打开对应脚本的 Raw 地址即可安装，脚本内置 `@updateURL` / `@downloadURL` 自动跟踪 `main` 分支更新：
 
-### 功能
+- 微博关注列表定律 Pro：<https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/weibo-follow-law/weibo_follow_law_pro.user.js>
+- Linux.do Max：<https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.user.js>
 
-- 当前用户黑/白名单菜单改为动态状态判断：每类名单只显示一个当前可执行动作
-- 白名单用户显示 `当前用户移出白名单 ✓`，非白名单显示 `当前用户加入白名单`
-- 已拉黑用户显示 `当前用户解除黑名单 ✓`，未拉黑显示 `当前用户加入黑名单`
-- 微博 SPA 切换主页以及名单状态变化后，菜单立即刷新；离开用户主页自动移除当前用户菜单
+各脚本的使用说明、配置项与判定逻辑见子目录 README。
 
-- 黑名单与白名单可直接维护，二者互斥，**白名单优先级最高**
-- 白名单用户若已在微博官方黑名单中，加入白名单时自动执行解除拉黑
-- 黑名单维护与微博实际黑名单同步；新增执行拉黑，删除执行解除拉黑
-- 油猴菜单提供 `维护白名单（UID）`、`维护黑名单（UID）` 以及当前用户快速加入/移出操作
-
-- 个人主页按钮只在微博原生操作区准备完成后注入，刷新时不再先浮到页面右上角
-- 默认开启“已关注用户不自动拉黑”：已关注用户跳过 10 倍比例规则和 Risk Score 自动拉黑，可在油猴菜单关闭
-
-- 后台静默扫描关注列表，不遮挡页面、不影响正常阅读
-- **关注数 > 粉丝数 × 10 时直接自动拉黑，不再继续扫描关注列表**
-- Risk Score 自动判定与自动拉黑
-- 自动拉黑结果不会递归污染种子库
-- 用户主页注入一键拉黑按钮，并避免重复注入
-- 微博评论区注入一键拉黑按钮，并支持动态加载评论
-- `/u/page/follow/<uid>` 关注列表页为每个用户注入一键拉黑按钮
-- 拉黑按钮统一使用微博橙色描边胶囊风格
-- 已拉黑用户显示“已拉黑”禁用态，不再显示可点击“拉黑”状态
-- 当前账号真实黑名单与“种子库”分离：导入种子不会被误判为已经拉黑
-- 当前账号官方黑名单后台周期同步，用于刷新拉黑状态
-- 手动拉黑会加入持久种子库
-- 官方微博黑名单可同步为种子
-- 种子黑名单支持 JSON 导入/导出，便于账号迁移
-- 支持重点种子权重、白名单、安全缓存、扫描页数配置
-- 所有提示使用自定义 Toast / Modal，不使用原生 alert / prompt / confirm
-
-### 安装
-
-打开下面的 Raw 地址，Tampermonkey 会识别并安装：
-
-`https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/weibo_follow_law_pro.user.js`
-
-安装后登录微博，通过 Tampermonkey 菜单执行：
-
-`同步微博官方黑名单 → 种子库`
-
-### 自动拉黑保护
-
-默认 `protectFollowingUsers = true`。当当前账号已经关注目标用户时，自动拉黑流程直接跳过；手动“拉黑”按钮仍保留。
-
-可通过油猴菜单 `已关注用户不自动拉黑：开启/关闭` 切换。
-
-### 判定逻辑
-
-自动规则按以下顺序执行：
+## 目录结构
 
 ```text
-1. 已在白名单 / 已拉黑 → 不处理
-
-2. Following(user) > Followers(user) × 10
-   → 直接 block(user)
-   → 不扫描关注列表
-
-3. Risk(user) = sum(weight(seed))
-                for seed in Following(user) ∩ SeedBlacklist
-
-   Risk(user) >= threshold
-   → block(user)
+.
+├── LICENSE                       仓库级许可证（MITNC-1.0）
+├── README.md                     仓库索引（本文件）
+├── weibo-follow-law/
+│   ├── README.md                 使用说明、判定逻辑与配置
+│   ├── CHANGELOG.md              更新日志
+│   └── weibo_follow_law_pro.user.js
+└── linuxdo-max/
+    ├── README.md                 功能、安装与项目结构
+    ├── CHANGELOG.md              更新日志
+    ├── LICENSE                   子项目许可证（MITNC-1.0）
+    ├── package.json              Bun 构建/测试脚本
+    ├── src/                      源码（core / features / styles / ui）
+    ├── scripts/build.mjs         构建脚本
+    ├── tests/                    单元测试
+    └── dist/                     linuxdo-max.user.js、linuxdo-max.meta.js
 ```
 
-默认普通种子权重为 `1`，默认 Risk Score 拉黑阈值为 `1`，关注/粉丝比例阈值为严格大于 `10` 倍。
+## 目录约定
 
-关注/粉丝数量来自微博用户资料接口的 `friends_count` 和 `followers_count`。如果接口没有返回可靠的两项数据，则跳过比例规则，避免误判。按字面规则，粉丝为 `0` 且关注数大于 `0` 时也会命中。
-
-### 防止递归扩散
-
-插件自动拉黑的人只记录为“自动拉黑结果”，不会自动成为新的种子。以下账号会成为判定依据：
-
-- 原有/同步的人工黑名单种子
-- 导入的持久种子
-- 用户手动设为重点种子的账号
-- 用户在主页、评论区或关注列表页手动点击插件“拉黑”按钮的账号
-
-通过“关注/粉丝比例 > 10 倍”自动拉黑的用户同样不会自动加入种子库。
-
-### 黑名单、白名单与种子状态
-
-`v0.5.6` 起黑白名单互斥：
-
-- **白名单优先级最高**：白名单 UID 不参与任何自动拉黑，并覆盖页面上的“已拉黑”状态。
-- 加入白名单时，如果该 UID 已被微博账号实际拉黑，插件会调用微博解除黑名单接口；同时清理插件自动拉黑记录和种子状态。
-- 加入黑名单时，会自动从白名单移除，并同步微博黑名单。
-- `维护白名单（UID）` / `维护黑名单（UID）` 支持一行一个 UID 批量编辑。
-
-### 拉黑状态与种子状态
-
-`v0.5.2` 起将两种状态分离：
-
-- **当前账号已拉黑**：来自微博官方黑名单同步、插件手动拉黑成功或插件自动拉黑成功，用于控制按钮显示“已拉黑”。
-- **种子黑名单**：用于 Risk Score 判定，可以来自导入文件或重点种子，不代表当前微博账号一定已经拉黑该用户。
-
-这样在新账号导入旧账号种子库时，不会把仅作为判定依据的账号错误显示成“已拉黑”。
-
-### 种子迁移
-
-油猴菜单提供：
-
-- `导出种子黑名单（迁移备份）`
-- `导入种子黑名单（迁移恢复）`
-
-导出的 JSON 会保留 UID、权重、来源和账号名称。导入采用合并模式，并将导入项目作为持久种子保存。
-
-### 自动更新
-
-脚本内置 `@updateURL` / `@downloadURL`，安装后由 Tampermonkey 从 GitHub `main` 分支检查更新。
-
-### 注意
-
-脚本使用微博 Web 页面当前使用的内部接口。这些接口不是稳定的公开 API，微博调整页面或接口后可能需要同步更新脚本。
+- 每个脚本一个 `kebab-case` 子目录，目录内自带 `README.md` 与 `CHANGELOG.md`。
+- 构建产物与源码同目录维护（如 `linuxdo-max/dist/`），可直接由 Raw 地址安装并自动更新。
+- 脚本文件与子目录文档统一使用根目录 `LICENSE`，除非子目录另有许可证。

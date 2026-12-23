@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         微博关注列表定律 Pro
 // @namespace    https://weibo.com/
-// @version      0.5.7
+// @version      0.5.8
 // @description  后台静默扫描关注列表并自动拉黑；支持关注/粉丝比例规则、黑白名单互斥管理、种子库迁移与拉黑状态识别。
-// @updateURL    https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/weibo_follow_law_pro.user.js
-// @downloadURL  https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/weibo_follow_law_pro.user.js
+// @updateURL    https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/weibo-follow-law/weibo_follow_law_pro.user.js
+// @downloadURL  https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/weibo-follow-law/weibo_follow_law_pro.user.js
 // @match        https://weibo.com/*
 // @match        https://www.weibo.com/*
 // @grant        GM_getValue
