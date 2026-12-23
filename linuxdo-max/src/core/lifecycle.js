@@ -87,10 +87,6 @@ export function setDetectedUsername(username) {
   if (clean) cachedUsername = clean;
 }
 
-export function resetCurrentUserCache() {
-  cachedUsername = '';
-}
-
 export function getCurrentUsername() {
   if (cachedUsername) return cachedUsername;
   try {

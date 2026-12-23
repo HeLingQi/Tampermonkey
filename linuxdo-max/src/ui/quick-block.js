@@ -137,7 +137,7 @@ export function openQuickBlock() {
   render();
 }
 
-export function closeQuickBlock() {
+function closeQuickBlock() {
   isOpen = false;
   if (shadowRoot) {
     const prev = shadowRoot.querySelector('.qb-backdrop');

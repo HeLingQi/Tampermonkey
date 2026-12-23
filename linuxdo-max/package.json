@@ -1,6 +1,6 @@
 {
   "name": "linuxdo-max",
-  "version": "1.0.0",
+  "version": "2.2.2",
   "private": true,
   "type": "module",
   "description": "Linux.do 全能增强油猴脚本（参考 NodeSeek Max 与 sb.sb 极简圆角风格）",

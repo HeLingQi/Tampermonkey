@@ -101,15 +101,6 @@ export function el(tag, props = null, children = null) {
   return node;
 }
 
-export function escapeHtml(str) {
-  return String(str ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
-
 export function formatChineseDateTime(input) {
   if (input === null || input === undefined || input === '') return '';
   const date = input instanceof Date ? input : new Date(input);

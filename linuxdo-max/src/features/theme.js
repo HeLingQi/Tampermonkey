@@ -48,7 +48,7 @@ function detectSiteDark() {
   return Boolean(window.matchMedia?.('(prefers-color-scheme: dark)').matches);
 }
 
-export function resolveIsDark(colorMode) {
+function resolveIsDark(colorMode) {
   if (colorMode === 'dark') return true;
   if (colorMode === 'light') return false;
   if (colorMode === 'system') {

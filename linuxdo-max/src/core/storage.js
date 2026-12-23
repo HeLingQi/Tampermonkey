@@ -10,7 +10,7 @@ export const KEYS = {
 };
 
 export const READ_POSTS_LIMIT = 5000;
-export const RECENT_VISITS_LIMIT = 10;
+const RECENT_VISITS_LIMIT = 10;
 
 export const DEFAULT_CONFIG = {
   theme: {
@@ -111,7 +111,7 @@ export function gmSet(key, value) {
   memStore.set(key, value);
 }
 
-export function gmDelete(key) {
+function gmDelete(key) {
   try {
     if (typeof GM_deleteValue === 'function') {
       GM_deleteValue(key);
@@ -129,7 +129,7 @@ function isPlainObject(v) {
   return v !== null && typeof v === 'object' && !Array.isArray(v);
 }
 
-export function deepMerge(base, patch) {
+function deepMerge(base, patch) {
   const out = Array.isArray(base) ? [...base] : { ...base };
   if (!isPlainObject(patch)) return out;
   for (const key of Object.keys(patch)) {
@@ -201,11 +201,6 @@ function normalizeConfig(raw) {
   rb.minReadTime = clampInt(rb.minReadTime, 200, 30000, 800);
   rb.maxReadTime = clampInt(rb.maxReadTime, rb.minReadTime, 60000, Math.max(rb.minReadTime, 3000));
   return merged;
-}
-
-export function reloadConfigCache() {
-  cachedConfig = null;
-  return getConfig();
 }
 
 export function getConfig() {

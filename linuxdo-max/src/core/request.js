@@ -1,6 +1,6 @@
 import { getCache, getConfig, setCache } from './storage.js';
 
-export const PACE_PRESETS = {
+const PACE_PRESETS = {
   standard: { concurrency: 2, minIntervalMs: 350, label: '标准' },
   gentle: { concurrency: 1, minIntervalMs: 800, label: '稳妥' },
   slow: { concurrency: 1, minIntervalMs: 1500, label: '最慢' },

@@ -756,13 +756,13 @@ function renderModal() {
   shadowRoot.appendChild(backdrop);
 }
 
-export function openSettings(tab) {
+function openSettings(tab) {
   if (tab && TABS.some(([id]) => id === tab)) activeTab = tab;
   isOpen = true;
   renderModal();
 }
 
-export function closeSettings() {
+function closeSettings() {
   isOpen = false;
   if (shadowRoot) {
     const prev = shadowRoot.querySelector('.backdrop');
@@ -778,7 +778,7 @@ function syncThemeToggleIcon() {
   btn.title = isDark ? '切换为浅色模式' : '切换为深色模式';
 }
 
-export function mountHeaderButtons() {
+function mountHeaderButtons() {
   const iconsList = document.querySelector('.d-header .icons');
   if (!iconsList || iconsList.querySelector('.ldmax-header-wrap')) return;
 

@@ -24,7 +24,7 @@ function updateTopicButton() {
     : `${ICONS.play}<span>自动滚屏</span>`;
 }
 
-export function stopAutoScroll(reason = '') {
+function stopAutoScroll(reason = '') {
   if (!running) return;
   running = false;
   if (rafId) {
@@ -52,7 +52,7 @@ function step(ts) {
   rafId = requestAnimationFrame(step);
 }
 
-export function startAutoScroll() {
+function startAutoScroll() {
   if (!isTopicPage()) {
     showToast('请在帖子详情页使用自动滚屏阅读', 'info');
     return;
@@ -72,13 +72,9 @@ export function startAutoScroll() {
   rafId = requestAnimationFrame(step);
 }
 
-export function toggleAutoScroll() {
+function toggleAutoScroll() {
   if (running) stopAutoScroll('已停止自动滚屏');
   else startAutoScroll();
-}
-
-export function isAutoScrollRunning() {
-  return running;
 }
 
 function mountTopicButton() {

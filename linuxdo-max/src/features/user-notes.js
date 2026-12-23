@@ -1,7 +1,7 @@
 import { ICONS, el, showToast } from '../core/dom.js';
 import { getConfig, getUserNote, setUserNote } from '../core/storage.js';
 
-export function openUserNoteModal(username, onSaved) {
+function openUserNoteModal(username, onSaved) {
   if (!username) return;
   const existing = document.getElementById('ldmax-note-modal');
   if (existing) existing.remove();

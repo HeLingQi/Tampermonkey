@@ -100,7 +100,7 @@ async function interruptibleSleep(ms) {
   }
 }
 
-export function stopReadBoost(toastMsg = '') {
+function stopReadBoost(toastMsg = '') {
   if (!isRunning) return;
   shouldStop = true;
   statusText = '正在停止…';

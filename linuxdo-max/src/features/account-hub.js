@@ -4,7 +4,7 @@ import { fetchDiscourseJson, gmFetch } from '../core/request.js';
 import { KEYS, getCache, getConfig, gmGet, gmSet, setCache } from '../core/storage.js';
 import { SUBSITE_CACHE_TTL, normalizeCdkPayload, normalizeCreditPayload } from './subsite-sync.js';
 
-export const LIKE_LIMITS = { 0: 50, 1: 50, 2: 75, 3: 100, 4: 150 };
+const LIKE_LIMITS = { 0: 50, 1: 50, 2: 75, 3: 100, 4: 150 };
 const DAY_MS = 86_400_000;
 const USER_TTL = 15 * 60 * 1000;
 const CONNECT_TTL = 20 * 60 * 1000;

@@ -1,4 +1,4 @@
-# Linux.do Max v2.0.0
+# Linux.do Max
 
 一体化整合三个相似脚本，消除多悬浮窗冲突，视觉全面对标 **NodeSeek Max（`sb.sb` 极简双栏）**：
 
@@ -15,15 +15,34 @@
 
 `src/meta.js` 已包含 `@updateURL` / `@downloadURL` 指向该地址。
 
-## 迁移与安装
+首次使用前，在 Chrome 篡改猴中停用旧版 `linux.do 小助手（增强版）` 和 `LINUXDO ReadBoost`（避免界面与请求重复），安装后打开 `https://linux.do/` 即可；顶栏右侧提供「抽屉 / 快捷屏蔽 / 设置」入口，快捷键 `Alt + ,` 打开设置，`Alt + B` 快捷屏蔽。
 
-1. 在 Chrome 篡改猴中停用旧版 `linux.do 小助手（增强版）` 和 `LINUXDO ReadBoost`（避免界面与请求重复）。
-2. 将 `dist/linuxdo-max.user.js` 拖入篡改猴覆盖安装并保存。
-3. 打开 `https://linux.do/`，顶栏右侧提供「抽屉 / 快捷屏蔽 / 设置」入口；快捷键 `Alt + ,` 打开设置，`Alt + B` 快捷屏蔽。
+## 项目结构
+
+```
+src/
+  index.js            入口：document-start 注入主题，onReady 后注册各模块生命周期
+  meta.js             UserScript 元数据与 @updateURL / @downloadURL
+  core/
+    dom.js            图标、DOM 构造、时间格式化、剪切板与 toast
+    lifecycle.js      路由监听、URL/页面类型识别与当前用户名解析
+    request.js        请求节奏调度、429 冷却与 CF 挑战识别
+    storage.js        配置读写、已读/最近访问、备注、回复与缓存
+  features/           各功能模块（account-hub / read-boost / theme / topbar-nav / ...）
+  styles/             主题令牌与组件样式（CSS 字符串）
+  ui/                 设置弹窗、快捷键屏蔽与设置样式
+scripts/build.mjs     用 Bun 打包 src/index.js 并拼接 UserScript 头
+tests/                按模块拆分的 Bun 单元测试与产物校验
+dist/                 构建产物：linuxdo-max.user.js、linuxdo-max.meta.js
+```
 
 ## 开发与验证
 
 ```bash
 bun run build   # 输出 dist/linuxdo-max.user.js 与 dist/linuxdo-max.meta.js
-bun test        # 运行核心逻辑与产物校验单元测试
+bun test        # 运行单元测试与产物校验
 ```
+
+## 许可证
+
+脚本自身元数据声明 `GPL-3.0-only`（见 `src/meta.js`）；仓库目录另含 `LICENSE`（MITNC-1.0）。
