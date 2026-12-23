@@ -2,6 +2,10 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
+## 目录
+
+- [linuxdo-max/](linuxdo-max/)：Linux.do 全能增强脚本（下载 [linuxdo-max.user.js](https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.user.js)）
+
 ## 微博关注列表定律 Pro
 
 当前版本：`v0.5.7`
