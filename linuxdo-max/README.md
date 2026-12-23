@@ -9,7 +9,11 @@
 
 ## 安装
 
-通过 Tampermonkey 直接安装：[linuxdo-max.user.js](https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.user.js)
+通过 Tampermonkey 直接安装（脚本会跟踪此 URL 自动更新）：
+
+- 安装地址：https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.user.js
+
+`src/meta.js` 已包含 `@updateURL` / `@downloadURL` 指向该地址。
 
 ## 迁移与安装
 
