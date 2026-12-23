@@ -1,5 +1,7 @@
 # Tampermonkey
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 ## 微博关注列表定律 Pro
 
 当前版本：`v0.5.7`
