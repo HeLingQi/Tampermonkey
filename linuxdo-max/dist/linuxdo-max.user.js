@@ -6,6 +6,8 @@
 // @author       linuxdo-max
 // @license      GPL-3.0-only
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxODE4MWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkMDJmIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMjMgMzNoMThNMjMgMjZoMTJNMjMgNDBoMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
+// @updateURL    https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.meta.js
+// @downloadURL  https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.user.js
 // @match        https://linux.do/*
 // @match        https://credit.linux.do/*
 // @match        https://cdk.linux.do/*
@@ -5953,7 +5955,9 @@ tr.topic-list-item.ldmax-filtered-collapse {
       "unsafeWindow"
     ],
     runAt: "document-start",
-    icon: ICON_DATA_URL
+    icon: ICON_DATA_URL,
+    updateUrl: "https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.meta.js",
+    downloadUrl: "https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.user.js"
   };
 
   // src/ui/settings-css.js

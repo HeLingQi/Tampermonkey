@@ -37,6 +37,10 @@ export const META = {
   ],
   runAt: 'document-start',
   icon: ICON_DATA_URL,
+  updateUrl:
+    'https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.meta.js',
+  downloadUrl:
+    'https://raw.githubusercontent.com/HeLingQi/Tampermonkey/main/linuxdo-max/dist/linuxdo-max.user.js',
 };
 
 export function renderBanner(meta = META) {
@@ -49,6 +53,8 @@ export function renderBanner(meta = META) {
     `// @author       ${meta.author}`,
     `// @license      ${meta.license}`,
     `// @icon         ${meta.icon}`,
+    `// @updateURL    ${meta.updateUrl}`,
+    `// @downloadURL  ${meta.downloadUrl}`,
     ...meta.match.map((m) => `// @match        ${m}`),
     ...meta.connect.map((c) => `// @connect      ${c}`),
     ...meta.grant.map((g) => `// @grant        ${g}`),
